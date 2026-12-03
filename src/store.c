@@ -384,7 +384,13 @@ short HolidayToday(void)
     if (m == 1 && day == 1) return hPartyHat;
     if (m == 1 && day == 19) return hLisaBirthday;
     if (m == 1 && day == 24) return hMacBirthday;
-    if (m == 3) return day == 14 ? hPiDay : hParade;
+    if (m == 3) {                                /* 1.0.5d4 (Tim, 3 Dec): one icon a week; 14 March stays Pi Day */
+        if (day == 14) return hPiDay;
+        if (day <= 7) return hParade;
+        if (day <= 14) return hGlobeTalks;
+        if (day <= 21) return hMacParty;
+        return hLisaParty;                       /* 22-31 */
+    }
     if (m == 4 && day == 1) return hJackBox;
     if (m == 10 && day == 31) return hPumpkin;
     if (m <= 2 && y >= 2027 && y <= 2040) {      /* the lantern: Lunar New Year and two days either side */

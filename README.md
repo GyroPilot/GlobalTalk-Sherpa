@@ -255,3 +255,12 @@ for now. Let's build a 1.0 please." So 1.0 is 0.1d8's source as it stood, with t
   card, System 7, real hardware, the AFP "Machine" rule.
 - Package: dist/GlobalTalk Sherpa 1.0.5d3.dc42 (sha256 f3c52525fcb68c96..., md5 c7c92eac...) and .hqx; Pi 3 "disk images"
   share, folder "GlobalTalk Sherpa 1.0.5d3 (test)". The d1 and d2 test folders moved to "delete me" on that share.
+
+## 1.0.5d4 (3 Dec 2026, built on Tim's "build weekly"; a test build, not released)
+- March under Automatic is now one icon a week: 1-7 Parade of Macs, 8-14 Globe That Talks, 15-21 Mac in a Party Hat,
+  22-31 Lisa in a Party Hat; 14 March stays Pi Day (HolidayToday, src/store.c). The three GlobalTalk icons are no
+  longer hand-pick only.
+- Tested in Snow (Plus, System 6.0.8, test/autotest_march.txt): 3, 10, 14, 18 and 28 March 2027 gave parade, globe,
+  pi, Mac party, Lisa party. Sheet: dist/drafts/march_weekly_test_snow_608_2026-12-03.png. Real hardware not tested.
+- Package: dist/GlobalTalk Sherpa 1.0.5d4.dc42 (sha256 52745de1f3ac3c38...) and .hqx; Pi 3 "disk images" share, folder
+  "GlobalTalk Sherpa 1.0.5d4 (test)"; the d3 test folder moved to "delete me". Not committed.

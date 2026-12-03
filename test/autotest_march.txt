@@ -1,0 +1,15 @@
+wait 25
+open GlobalTalk Scan
+wait 14
+zone LisaGaming
+holiday 1
+today 3 3 2027
+wait 20
+today 3 10 2027
+wait 20
+today 3 14 2027
+wait 20
+today 3 18 2027
+wait 20
+today 3 28 2027
+wait 600
