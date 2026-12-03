@@ -1,0 +1,11 @@
+wait 25
+open GlobalTalk Scan
+wait 14
+zone Lisa_Net_LT
+wait 20
+zone LisaGaming
+wait 20
+zone BaroNet
+wait 20
+diagram
+wait 600

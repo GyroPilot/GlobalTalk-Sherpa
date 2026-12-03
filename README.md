@@ -230,3 +230,28 @@ for now. Let's build a 1.0 please." So 1.0 is 0.1d8's source as it stood, with t
   choice surviving a restart, System 7 (QEMU), the diagram and dashboard views, real hardware.
 - Package: dist/GlobalTalk Sherpa 1.0.5d1.dc42 (sha256 1d95e2ef9b180062...) and .hqx; on the Pi 3 "disk images" share in
   "GlobalTalk Sherpa 1.0.5d1 (test)". Not committed, not pushed, not on the releases share.
+
+## 1.0.5d2 (3 Dec 2026, built on Tim's "build"; a test build, not released)
+- A Mac that shares files gets a shared-folder badge in the lower left corner of its icon (the router badge stays
+  lower right; a Mac that does both shows both). Netatalk servers and plain file servers get no badge. Drawn in
+  PlotNode (src/map.c) from a 12 x 8 bit table; badge choices A-D are in dist/drafts/sharing_badge_draft_2026-12-03.png
+  (B, the shared folder, is the one built; Tim has not picked yet).
+- A device that sends a Workstation name and an AFPServer name but no model name and no netatalk name is now a
+  "Macintosh" (kDesktop), not a tower "File server" (src/scan.c BuildNodes). Seen on Tim's "LCIII+ (2)", 35.50.
+- When a file server is opened and its own "Machine" answer names a Mac, a device still shown as "File server"
+  takes that Mac kind (src/afp.c, KindFromMachine in scan.c). NOT tested: it needs a live network.
+- Tested in Snow (Plus, System 6.0.8, test/autotest_badge.txt, saved scan): Lisa_Net_LT "LC III+ BluSCSI" = Macintosh
+  with badge, "Banana6kFileAndPrint" still a tower; LisaGaming Performa 475 badge, IIsi router badge only, netatalk
+  fir trees no badge; BaroNet Blackbird both badges. Sheet: dist/drafts/badge_test_snow_608_2026-12-03.png.
+  Not tested: diagram and dashboard views, the detail card, System 7, real hardware.
+- Package: dist/GlobalTalk Sherpa 1.0.5d2.dc42 (sha256 c7af74752ebb3d3a..., md5 dd90ac94...) and .hqx; Pi 3 "disk images"
+  share, folder "GlobalTalk Sherpa 1.0.5d2 (test)". The 1.0.5d1 test folder is still there (moof's removal was
+  blocked by a safety check; left for Tim). 1.0.5d1 committed as d073964.
+
+## 1.0.5d3 (3 Dec 2026; a test build, not released)
+- Tim picked badge C (two Macs joined) from the sheet; it replaces B. Nothing else changed from 1.0.5d2.
+- Tested in Snow (Plus, System 6.0.8, test/autotest_badge.txt): same three zone views as d2, badge C draws on the
+  sharing Macs only. Sheet: dist/drafts/badge_C_test_snow_608_2026-12-03.png. Not tested: diagram, dashboard, detail
+  card, System 7, real hardware, the AFP "Machine" rule.
+- Package: dist/GlobalTalk Sherpa 1.0.5d3.dc42 (sha256 f3c52525fcb68c96..., md5 c7c92eac...) and .hqx; Pi 3 "disk images"
+  share, folder "GlobalTalk Sherpa 1.0.5d3 (test)". The d1 and d2 test folders moved to "delete me" on that share.

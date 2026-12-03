@@ -420,6 +420,12 @@ static Boolean IsPrinterType(ConstStringPtr t)
            TypeIs(t, "Printer") || TypeIs(t, "DeskWriter") || TypeIs(t, "LaserShare") || TypeIs(t, "Writer");
 }
 
+/* 1.0.5d2: the icon family for a file server's own "Machine" answer, or -1 if it does not name a Mac. */
+short KindFromMachine(ConstStringPtr m)
+{
+    return IsModelType(m) ? ModelKind(m) : -1;
+}
+
 void BuildNodes(void)
 {
     short i, j;
@@ -432,14 +438,14 @@ void BuildNodes(void)
     for (i = 0; i < gNumZones; i++) gZones[i].nodes = 0;
     for (i = 0; i < gNumNames && gNumNodes < kMaxNodes; i = j) {
         Node *n = &gNodes[gNumNodes++];
-        Boolean onlyPrinters = true, netboot = false;
+        Boolean onlyPrinters = true, netboot = false, hasWks = false;
         memset(n, 0, sizeof *n);
         n->net = gNames[i].net; n->node = gNames[i].node; n->zone = gNames[i].zone;
         n->first = i; n->label = i; n->model = -1; n->hist = -1;
         for (j = i; j < gNumNames && gNames[j].zone == n->zone && gNames[j].net == n->net && gNames[j].node == n->node; j++) {
             Name *nm = &gNames[j];
             if (IsModelType(nm->type) && (n->model < 0 || nm->socket == 253)) n->model = j;
-            if (TypeIs(nm->type, "Workstation")) n->label = j;
+            if (TypeIs(nm->type, "Workstation")) { n->label = j; hasWks = true; }
             else if (TypeIs(nm->type, "AFPServer")) { n->isServer = true; if (!TypeIs(gNames[n->label].type, "Workstation")) n->label = j; }
             if (TypeIs(nm->type, "Router")) n->isRouter = true;
             if (IsPrinterType(nm->type)) n->hasPrinter = true; else if (!IsModelType(nm->type)) onlyPrinters = false;
@@ -452,6 +458,8 @@ void BuildNodes(void)
         else if (n->isRouter) n->kind = kRouter;
         else if (n->hasPrinter && onlyPrinters) n->kind = n->dotMatrix ? kDotMatrix : kPrinter;
         else if (netboot) n->kind = kUnix;
+        /* 1.0.5d2: a Mac sharing files that sends no model name (Workstation + AFPServer) is still a Mac */
+        else if (n->isServer && hasWks) n->kind = kDesktop;
         else if (n->isServer) n->kind = kServer;
         else n->kind = kUnknown;
         gZones[n->zone].nodes++;

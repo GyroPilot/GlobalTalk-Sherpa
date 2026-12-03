@@ -83,7 +83,8 @@ static void PlotICN(Handle icn, Rect *r)
     HSetState(icn, state);
 }
 
-/* A device's icon; a Mac that is also a router gets a small router badge in its corner. */
+/* A device's icon; a Mac that is also a router gets a small router badge in its corner,
+ * and one that shares files a shared-folder badge in the other. */
 static void PlotNode(Node *n, Rect *r)
 {
     short kind;
@@ -98,6 +99,19 @@ static void PlotNode(Node *n, Rect *r)
         MoveTo(x, y); LineTo(x + 7, y); MoveTo(x + 5, y - 1); LineTo(x + 5, y + 1);   /* -> */
         y += 3;
         MoveTo(x, y); LineTo(x + 7, y); MoveTo(x + 2, y - 1); LineTo(x + 2, y + 1);   /* <- */
+    }
+    /* 1.0.5d2: a Mac that shares files gets a two-Macs-joined badge in the other corner (Tim picked C, 3 Dec) */
+    if (n->isServer && n->kind != kServer && n->kind != kUnix) {
+        static const unsigned short bits[8] = {     /* 12 wide, bit 11 = left */
+            0x000, 0x79E, 0x492, 0x79E, 0x30C, 0x3FC, 0x000, 0x000 };
+        Rect b;
+        short x, y;
+        SetRect(&b, r->left - 1, r->bottom - 9, r->left + 13, r->bottom + 1);
+        EraseRect(&b);
+        FrameRect(&b);
+        for (y = 0; y < 8; y++)
+            for (x = 0; x < 12; x++)
+                if (bits[y] & (0x800 >> x)) { MoveTo(b.left + 1 + x, b.top + 1 + y); Line(0, 0); }
     }
 }
 

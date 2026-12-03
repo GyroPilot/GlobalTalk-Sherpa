@@ -63,7 +63,12 @@ void NodeServerInfo(Node *n)
     st = (unsigned char *)buf;
     HAppendC(n->info, "Server name: "); HAppendP(n->info, st + 10); HAppendC(n->info, "\r");
     off = Word(st, 0);
-    if (off) { HAppendC(n->info, "Machine: "); HAppendP(n->info, st + off); HAppendC(n->info, "\r"); }
+    if (off) { HAppendC(n->info, "Machine: "); HAppendP(n->info, st + off); HAppendC(n->info, "\r");
+        if (n->model < 0 && n->kind == kServer) {       /* 1.0.5d2: a Mac that sent no model name */
+            k = KindFromMachine(st + off);
+            if (k >= 0) n->kind = k;
+        }
+    }
     off = Word(st, 2);
     HAppendC(n->info, "AFP:");
     for (k = 0, i = off + 1; k < st[off]; k++, i += st[i] + 1) { HAppendC(n->info, " "); HAppendP(n->info, st + i); }

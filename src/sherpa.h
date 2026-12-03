@@ -97,7 +97,8 @@ enum { hFir, hPartyHat, hLisaBirthday, hMacBirthday, hLantern, hParade, hPiDay, 
        hGlobeTalks, hMacParty, hLisaParty, kNumHolidays };
 extern short gHoliday;
 extern short gTestMonth, gTestDay, gTestYear;   /* autotest "today m d y": a pretend date for Automatic (0 = the clock) */
-short HolidayToday(void);                       /* the icon number showing now, or -1 */
+short HolidayToday(void);
+short KindFromMachine(ConstStringPtr m);                       /* the icon number showing now, or -1 */
 extern Str32a gLab[kMaxLab];
 extern Str32a gMyZone;
 void SetStatus(const char *msg);
