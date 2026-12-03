@@ -4,7 +4,7 @@
 #include "Processes.r"
 #include "icons.r"
 
-resource 'MBAR' (128) { { 128; 129; 130; 131; 132 } };
+resource 'MBAR' (128) { { 128; 129; 130; 131; 132; 133 } };
 
 resource 'MENU' (128) { 128, textMenuProc, 0x7FFFFFFD, enabled, apple, {
     "About GlobalTalk Sherpa\0xC9", noIcon, noKey, noMark, plain;
@@ -61,6 +61,25 @@ resource 'MENU' (132) { 132, textMenuProc, 0x7FFFFFFF, enabled, "Map", {
     "Back Out", noIcon, "U", noMark, plain
 } };
 
+/* 1.0.5 (Tim, 1 Dec 2026): what the netatalk servers wear. Items 4.. are in the order of ICN# 300.. (sherpa.h). */
+resource 'MENU' (133) { 133, textMenuProc, 0x7FFFFFFB, enabled, "Holiday", {
+    "Off", noIcon, noKey, noMark, plain;
+    "Automatic", noIcon, noKey, noMark, plain;
+    "-", noIcon, noKey, noMark, plain;
+    "Fir Tree", noIcon, noKey, noMark, plain;
+    "Party Hat", noIcon, noKey, noMark, plain;
+    "Lisa's Birthday", noIcon, noKey, noMark, plain;
+    "Macintosh's Birthday", noIcon, noKey, noMark, plain;
+    "Lantern", noIcon, noKey, noMark, plain;
+    "Parade of Macs", noIcon, noKey, noMark, plain;
+    "Pi Day", noIcon, noKey, noMark, plain;
+    "Jack-in-the-Box", noIcon, noKey, noMark, plain;
+    "Pumpkin", noIcon, noKey, noMark, plain;
+    "Globe That Talks", noIcon, noKey, noMark, plain;
+    "Mac in a Party Hat", noIcon, noKey, noMark, plain;
+    "Lisa in a Party Hat", noIcon, noKey, noMark, plain
+} };
+
 /* About. Line breaks are \0x0D: Rez turns "\n" into a linefeed, which the Toolbox draws as a box
  * (Tim's photo, 26 Oct). The version here is updated with the vers resource at each build. */
 resource 'ALRT' (128) { { 40, 40, 250, 470 }, 128, {
@@ -70,7 +89,7 @@ resource 'ALRT' (128) { { 40, 40, 250, 470 }, 128, {
 resource 'DITL' (128) { {
     { 180, 340, 200, 410 }, Button { enabled, "OK" };
     { 12, 12, 44, 44 }, Icon { disabled, 128 };
-    { 12, 60, 30, 410 }, StaticText { disabled, "GlobalTalk Sherpa 1.0.4" };
+    { 12, 60, 30, 410 }, StaticText { disabled, "GlobalTalk Sherpa 1.0.5d1" };
     { 34, 60, 172, 410 }, StaticText { disabled,
         "Finds the AppleTalk zones and devices on your network and on GlobalTalk, "
         "and maps them. Click a zone or a device to look closer.\0x0D\0x0D"
@@ -109,7 +128,7 @@ resource 'FREF' (128) { 'APPL', 0, "" };
 resource 'FREF' (129) { 'GTSi', 1, "" };
 resource 'BNDL' (128) { 'GTSh', 0, { 'ICN#', { 0, 128; 1, 129 }; 'FREF', { 0, 128; 1, 129 } } };
 
-resource 'vers' (1) { 0x01, 0x04, 0x80, 0x00, verUS, "1.0.4", "1.0.4, GlobalTalk Sherpa, Marchintosh 2027" };
+resource 'vers' (1) { 0x01, 0x05, 0x20, 0x01, verUS, "1.0.5d1", "1.0.5d1, GlobalTalk Sherpa, Marchintosh 2027" };
 
 resource 'SIZE' (-1) {
     reserved, acceptSuspendResumeEvents, reserved, canBackground, doesActivateOnFGSwitch,

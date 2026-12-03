@@ -211,3 +211,22 @@ for now. Let's build a 1.0 please." So 1.0 is 0.1d8's source as it stood, with t
   network, 18 Nov: "Router 38.1: 3 networks, 3 zones." with LisaGaming, Lisa_Net_LT, Lisa_Net_E as LAN (d3, d4),
   the first hardware proof of the router request; Tim: the menu text looks good. Not tried: System 6 on a Plus,
   a site with no router, the Mac XL.
+
+## 1.0.5d1 (1 Dec 2026, built on Tim's "Build"; a test build, not released)
+- **Holiday menu** (Tim's idea): netatalk servers (kind kUnix) wear a holiday icon. Off / Automatic / twelve icons to pick
+  by hand. Real Macs, routers and printers keep their icons; a pasted device or model icon still wins.
+- Automatic, by this Mac's clock: December fir tree; 1 Jan party hat; 19 Jan Lisa's birthday; 24 Jan Macintosh's
+  birthday; Lunar New Year and two days either side, lantern (table 2027-2040 in store.c, checked against published
+  lists 1 Dec 2026); March parade of Macs, 14 March Pi Day; 1 April jack-in-the-box; 31 Oct pumpkin. A clock before
+  2026 (never set) shows no holiday. Hand-pick only: Globe That Talks, Mac in a Party Hat, Lisa in a Party Hat
+  (GlobalTalk season dates not decided).
+- Icons: ICN# 300-311, drawn in tools/holiday_icons.py (needs Pillow; `--data` writes tools/holiday_data.py, which
+  mkicons.py reads at build time). Tim approved the twelve on 1 Dec; no cross on the tree, nothing cross-shaped.
+- The choice is saved in the prefs file as its own resource ('ShHo' 128), so 1.0.4 prefs stay readable. None saved = Automatic.
+- Autotest: `holiday <n>` (0 off, 1 automatic, 2 + n = icon n) and `today <m> <d> <y>` (a pretend date).
+- Tested: Snow, Mac Plus, System 6.0.8, test/autotest_holiday.txt: off, fir tree and jack-in-the-box by hand, Automatic
+  on 25 Dec 2026 (fir), 14 Mar 2027 (pi), 7 Feb 2027 (lantern), 4 Jul 2027 (plain). Contact sheet:
+  dist/drafts/holiday_test_snow_608_2026-12-01.png. NOT tested: choosing from the menu with the mouse, the saved
+  choice surviving a restart, System 7 (QEMU), the diagram and dashboard views, real hardware.
+- Package: dist/GlobalTalk Sherpa 1.0.5d1.dc42 (sha256 1d95e2ef9b180062...) and .hqx; on the Pi 3 "disk images" share in
+  "GlobalTalk Sherpa 1.0.5d1 (test)". Not committed, not pushed, not on the releases share.

@@ -89,6 +89,15 @@ typedef struct { Str32a zone, label; } DevRef;
 /* main.c */
 extern WindowPtr gMapWin;
 extern Prefs gPrefs;
+
+/* 1.0.5 (Tim, 1 Dec 2026): holiday icons for netatalk servers (kUnix). gHoliday is kept in the prefs file as its own
+ * resource ('ShHo' 128) so older prefs stay readable. The icons are ICN# 300 + n, in this order (tools/holiday_icons.py). */
+enum { kHolOff, kHolAuto, kHolFirst };          /* kHolFirst + n = always show icon n */
+enum { hFir, hPartyHat, hLisaBirthday, hMacBirthday, hLantern, hParade, hPiDay, hJackBox, hPumpkin,
+       hGlobeTalks, hMacParty, hLisaParty, kNumHolidays };
+extern short gHoliday;
+extern short gTestMonth, gTestDay, gTestYear;   /* autotest "today m d y": a pretend date for Automatic (0 = the clock) */
+short HolidayToday(void);                       /* the icon number showing now, or -1 */
 extern Str32a gLab[kMaxLab];
 extern Str32a gMyZone;
 void SetStatus(const char *msg);

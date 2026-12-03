@@ -15,12 +15,13 @@ Prefs gPrefs;
 Str32a gLab[kMaxLab];
 Str32a gMyZone = "\p*";
 
-enum { mApple = 128, mFile, mEdit, mScan, mMap };
+enum { mApple = 128, mFile, mEdit, mScan, mMap, mHoliday };
 enum { iAbout = 1 };
 enum { iOpen = 1, iSavePict = 3, iSaveText, iSaveLog, iExport = 7, iImport, iQuit = 10 };
 enum { iCopyIcon = 8, iPasteDevice, iPasteModel, iRemoveIcon };
 enum { iScanSite = 1, iScanAll, iStop, iLabZones = 5, iRescanOff = 7, iRescan15, iRescan30, iRescan60, iRescan120, iRescan360 };
 enum { iAllZones = 1, iDiagram, iDashboard, iBack = 5 };
+enum { iHolOff = 1, iHolAuto, iHolFirst = 4 };   /* 1.0.5: Holiday menu; iHolFirst + n = icon n */
 
 static ControlHandle sScroll;
 static short sScrollPos, sLastLevel = -1;
@@ -243,6 +244,13 @@ static void AdjustMenus(void)
     CheckItem(s, iRescan120, gPrefs.rescanMins == 120);
     CheckItem(s, iRescan360, gPrefs.rescanMins == 360);
     EN(m, iBack, gLevel > 0);
+    {   /* 1.0.5: Holiday menu */
+        MenuHandle hm = GetMenuHandle(mHoliday);
+        short i;
+        CheckItem(hm, iHolOff, gHoliday == kHolOff);
+        CheckItem(hm, iHolAuto, gHoliday == kHolAuto);
+        for (i = 0; i < kNumHolidays; i++) CheckItem(hm, iHolFirst + i, gHoliday == kHolFirst + i);
+    }
     CheckItem(m, iAllZones, gPrefs.view == kViewZones);
     CheckItem(m, iDiagram, gPrefs.view == kViewDiagram);
     CheckItem(m, iDashboard, gPrefs.view == kViewDashboard);
@@ -314,6 +322,14 @@ static void DoMenu(long choice)
         case iRescan120: SetRescan(120); break;   /* 1.0.4 (Tim 17 Nov): longer gaps for a long-running watch */
         case iRescan360: SetRescan(360); break;
         }
+        break;
+    case mHoliday:                               /* 1.0.5: what the netatalk servers wear */
+        if (item == iHolOff) gHoliday = kHolOff;
+        else if (item == iHolAuto) gHoliday = kHolAuto;
+        else if (item >= iHolFirst && item < iHolFirst + kNumHolidays) gHoliday = kHolFirst + item - iHolFirst;
+        else break;
+        PrefsSave();
+        MapChanged();
         break;
     case mMap:
         if (item == iAllZones || item == iDiagram || item == iDashboard) {

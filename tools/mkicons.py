@@ -12,6 +12,10 @@ portraits) instead; the rest keep their stand-in until approved.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import models                                   # the approved portraits (models.APPROVED)
+try:
+    import holiday_data                         # 1.0.5: holiday icons for netatalk servers (from holiday_icons.py --data)
+except ImportError:                             # only while holiday_icons.py is writing it for the first time
+    holiday_data = None
 
 def canvas():
     return [[0] * 32 for _ in range(32)]
@@ -305,6 +309,9 @@ if __name__ == '__main__':
             raise SystemExit("kind %d (%s) has no stand-in and is not approved" % (k, name))
         else:
             out.append(rez(200 + k, name, f()))
+    if holiday_data is None: raise SystemExit("tools/holiday_data.py is missing: run holiday_icons.py --data")
+    for i, (name, rows) in enumerate(holiday_data.HOLIDAYS):   # ICN# 300 + i, the order of kHol* in sherpa.h
+        out.append(rez(300 + i, name, [[int(ch) for ch in r] for r in rows]))
     open(sys.argv[1], 'w').write('\n'.join(out))
     if '--show' in sys.argv:
         for name, f in [("app", app)] + KINDS:

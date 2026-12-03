@@ -83,6 +83,14 @@ void AutoTestIdle(void)
     else if (!strcmp(line, "text")) SaveTextNamed(p, 0);
     else if (!strcmp(line, "log")) SaveScanLogNamed(p, 0);       /* 1.0.4: a copy of the scan log */
     else if (!strcmp(line, "rescan")) gPrefs.rescanMins = atoi(arg);   /* 1.0.4: minutes, for the prefs check */
+    else if (!strcmp(line, "holiday")) { gHoliday = atoi(arg); MapChanged(); }   /* 1.0.5: 0 off, 1 automatic, 2 + n = icon n */
+    else if (!strcmp(line, "today")) {           /* 1.0.5: "today 12 25 2026": a pretend date for Automatic */
+        char *q = arg;
+        gTestMonth = atoi(q); while (*q && *q != ' ') q++; while (*q == ' ') q++;
+        gTestDay = atoi(q); while (*q && *q != ' ') q++; while (*q == ' ') q++;
+        gTestYear = atoi(q);
+        MapChanged();
+    }
     else if (!strcmp(line, "wait")) sWaitUntil = TickCount() + atol(arg) * 60;
     else if (!strcmp(line, "quit")) { ExitToShell(); }
 }

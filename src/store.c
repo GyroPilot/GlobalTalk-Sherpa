@@ -82,6 +82,9 @@ void PrefsLoad(void)
         UseResFile(sPrefsRes);
         h = Get1Resource('Shrp', 128);
         if (h && GetHandleSize(h) == sizeof(Prefs)) BlockMoveData(*h, &gPrefs, sizeof(Prefs));
+        h = Get1Resource('ShHo', 128);               /* 1.0.5: the Holiday menu's choice; none saved = Automatic */
+        if (h && GetHandleSize(h) == 2) gHoliday = **(short **)h;
+        if (gHoliday < kHolOff || gHoliday >= kHolFirst + kNumHolidays) gHoliday = kHolAuto;
         if (gPrefs.labCount > kMaxLab) gPrefs.labCount = 0;
         for (i = 0; i < gPrefs.labCount; i++) {
             Str255 s;
@@ -172,6 +175,9 @@ void PrefsSave(void)
     h = Get1Resource('Shrp', 128);
     if (h) { RemoveResource(h); DisposeHandle(h); }
     if (PtrToHand(&gPrefs, &h, sizeof(Prefs)) == noErr) { AddResource(h, 'Shrp', 128, "\p"); WriteResource(h); }
+    h = Get1Resource('ShHo', 128);
+    if (h) { RemoveResource(h); DisposeHandle(h); }
+    if (PtrToHand(&gHoliday, &h, 2) == noErr) { AddResource(h, 'ShHo', 128, "\p"); WriteResource(h); }
     h = Get1Resource('STR#', 128);
     if (h) { RemoveResource(h); DisposeHandle(h); }
     h = NewHandle(2);
@@ -355,11 +361,50 @@ static Boolean IsThisMac(Node *n)
     return gScanIsLive && n->net == net && n->node == node;
 }
 
-/* A kind's icon: one from an icon pack ("K:<kind>"), else Sherpa's own. */
+/* ---- holiday icons (1.0.5) ---- */
+short gHoliday = kHolAuto;
+short gTestMonth, gTestDay, gTestYear;
+
+/* Lunar New Year, 2027 to 2040: month, day. From memory of the published dates; see the README. */
+static const unsigned char sLunar[][2] = {
+    {2, 6}, {1, 26}, {2, 13}, {2, 3}, {1, 23}, {2, 11}, {1, 31}, {2, 19}, {2, 8}, {1, 28}, {2, 15}, {2, 4}, {1, 24}, {2, 12}
+};
+
+short HolidayToday(void)
+{
+    DateTimeRec d;
+    unsigned long secs;
+    short m, day, y, a, b;
+    if (gHoliday == kHolOff) return -1;
+    if (gHoliday >= kHolFirst) return gHoliday - kHolFirst < kNumHolidays ? gHoliday - kHolFirst : -1;
+    if (gTestYear) { m = gTestMonth; day = gTestDay; y = gTestYear; }
+    else { GetDateTime(&secs); SecondsToDate(secs, &d); m = d.month; day = d.day; y = d.year; }
+    if (y < 2026) return -1;                     /* a clock that was never set (1904, 1956): no holidays */
+    if (m == 12) return hFir;
+    if (m == 1 && day == 1) return hPartyHat;
+    if (m == 1 && day == 19) return hLisaBirthday;
+    if (m == 1 && day == 24) return hMacBirthday;
+    if (m == 3) return day == 14 ? hPiDay : hParade;
+    if (m == 4 && day == 1) return hJackBox;
+    if (m == 10 && day == 31) return hPumpkin;
+    if (m <= 2 && y >= 2027 && y <= 2040) {      /* the lantern: Lunar New Year and two days either side */
+        a = (m == 1 ? 0 : 31) + day;
+        b = (sLunar[y - 2027][0] == 1 ? 0 : 31) + sLunar[y - 2027][1];
+        if (a - b >= -2 && a - b <= 2) return hLantern;
+    }
+    return -1;
+}
+
+/* A kind's icon: one from an icon pack ("K:<kind>"), else Sherpa's own.
+ * 1.0.5: a netatalk server wears the holiday icon when one is showing (a pasted device or model icon still wins). */
 Handle KindIcon(short kind)
 {
     unsigned char s[16];
     Handle h;
+    if (kind == kUnix) {
+        short n = HolidayToday();
+        if (n >= 0 && (h = GetResource('ICN#', 300 + n)) != NULL) return h;
+    }
     CtoP("K:", s); PCatNum(s, kind);
     return (h = Custom(s)) != NULL ? h : GetResource('ICN#', 200 + kind);
 }
