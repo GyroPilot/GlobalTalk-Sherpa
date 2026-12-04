@@ -264,3 +264,18 @@ for now. Let's build a 1.0 please." So 1.0 is 0.1d8's source as it stood, with t
   pi, Mac party, Lisa party. Sheet: dist/drafts/march_weekly_test_snow_608_2026-12-03.png. Real hardware not tested.
 - Package: dist/GlobalTalk Sherpa 1.0.5d4.dc42 (sha256 52745de1f3ac3c38...) and .hqx; Pi 3 "disk images" share, folder
   "GlobalTalk Sherpa 1.0.5d4 (test)"; the d3 test folder moved to "delete me". Not committed.
+
+## 2.0 (3 Dec 2026, built on Tim's "build 2.0, checklist finished")
+- The 1.0.5d1-d4 work under a new number, no other code change from 1.0.5d4: Holiday menu (netatalk servers wear a
+  holiday icon: Off, Automatic by date, or one of twelve by name; March has one icon a week), the sharing badge
+  (two Macs joined, lower left) on any Mac that shares files, and a Mac that sends no model name
+  (Workstation + AFPServer) drawn as a Macintosh instead of a file-server tower. vers 02008000.
+- README_MAC.txt: two new lines (badge, Holiday menu), date 3 December 2026.
+- Tested: Snow, Mac Plus, System 6.0.8: the 2.0 build starts, opens the saved scan, Lisa_Net_LT shows the badge.
+  Performa 475, Tim, 3 Dec, with 1.0.5d4 (same code): zone view badges right (photo 19:27), checklist reported
+  finished. Known and left: the Mac running Sherpa never shows the badge for itself (AddThisMac); a Holiday choice
+  saved by an earlier 1.0.5 test build carries over. Not tried: the Mac XL; the AFP "Machine" rule (afp.c).
+- Package: dist/GlobalTalk Sherpa 2.0.dc42 (sha256 3a745932..., md5 5c243ed6...) and .hqx (sha256 ebe7d4cd...);
+  Pi 3 "disk images" share, folder "GlobalTalk Sherpa 2.0" (md5 checked). Not pushed.
+- Released to the "New Mac and Lisa Releases" share, both Pis, 3 Dec ~19:45 on Tim's "No, replace it": app + 2.0
+  .dc42 + .hqx in "GlobalTalk Sherpa/", 1.0.4 files removed, share READ ME updated. Not checked from a Mac.
