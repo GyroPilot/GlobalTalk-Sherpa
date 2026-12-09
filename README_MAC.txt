@@ -15,7 +15,7 @@ How to use it
 - Edit > Paste Icon puts the picture on the clipboard onto a device (or every device of its model). Export Icon Pack shares your icons; Import Icon Pack adds someone else's.
 - Scan > Local Network Zones > Ask the Router shows what your router said. After a Scan Local Network, the Dashboard says it too.
 - A Mac that is sharing files wears a small badge of two Macs joined, at the lower left of its icon. A router wears its badge at the lower right; a Mac can wear both.
-- Holiday menu: the netatalk servers on the map can wear a holiday icon. Automatic picks by the date (a fir tree in December, a different one each week of March for Marchintosh, and a few single days). Off shows the plain icon. Or pick any of the twelve by name; your choice is remembered.
+- Holiday menu: the netatalk servers on the map can wear a holiday icon. Automatic picks by the date (a fir tree in December, a different one each week of March for Marchintosh, and a few single days). Off shows the plain icon. Or pick any of the twelve by name; your choice is remembered. (2.0.1 fixes Automatic on a Mac whose clock says 1926 instead of 2026; 2.0 showed no holiday icons there.)
 - On System 7, your own Mac is drawn with its real Apple icon (the one About This Macintosh shows), taken from your Mac itself.
 
 The bar at the bottom says, on the right, when the scan you are looking at was made ("Last scan" or "Saved scan from"). A zone where nothing replied says "no answer": it is empty, or its devices could not be reached.
@@ -26,4 +26,4 @@ File servers: the card shows whether a server takes guests. Sherpa asks the same
 
 Runs on System 6.0.8 and System 7 (68000 code: Plus and up). AppleTalk must be on.
 
-Version VERSION, 3 December 2026, from Tim O'Connor's lab (Marchintosh 2027). The sample scan is GlobalTalk as the netatalk Pi saw it on 25 October 2026.
+Version VERSION, 9 December 2026, from Tim O'Connor's lab (Marchintosh 2027). The sample scan is GlobalTalk as the netatalk Pi saw it on 25 October 2026.

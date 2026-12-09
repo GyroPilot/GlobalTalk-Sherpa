@@ -265,6 +265,16 @@ for now. Let's build a 1.0 please." So 1.0 is 0.1d8's source as it stood, with t
 - Package: dist/GlobalTalk Sherpa 1.0.5d4.dc42 (sha256 52745de1f3ac3c38...) and .hqx; Pi 3 "disk images" share, folder
   "GlobalTalk Sherpa 1.0.5d4 (test)"; the d3 test folder moved to "delete me". Not committed.
 
+## 2.0.1 (9 Dec 2026, built on Tim's "Fix it right now and get it published")
+- BUG in 2.0: Holiday > Automatic showed no holiday icon on a Mac whose clock sits in 1926 (System 7's two-digit
+  year: "26" = 1926; Tim's Performa 475, photo 9 Dec). HolidayToday() read the raw year and returned "none" for any
+  year before 2026, while the dates Sherpa prints already went through FixYear. Fix (src/store.c): a year before 1984
+  gets a century added, as in FixYear. A hand-picked icon was never affected. vers 02018000.
+- Tested: Snow, Mac Plus, System 6.0.8, test/autotest_1926.txt: Automatic with the date forced to 9 Dec 1926 draws
+  the fir tree on both netatalk servers; 15 Jun 1926 changes the screen back. Not tried: a real Mac, the Mac XL.
+- Why 2.0 shipped with it: the December tests used the test-date hook with the year 2026 and Snow's correct clock.
+- Package: dist/GlobalTalk Sherpa 2.0.1.dc42 (sha256 37d682e2...) and .hqx (sha256 364afd45...).
+
 ## 2.0 (3 Dec 2026, built on Tim's "build 2.0, checklist finished")
 - The 1.0.5d1-d4 work under a new number, no other code change from 1.0.5d4: Holiday menu (netatalk servers wear a
   holiday icon: Off, Automatic by date, or one of twelve by name; March has one icon a week), the sharing badge

@@ -379,6 +379,7 @@ short HolidayToday(void)
     if (gHoliday >= kHolFirst) return gHoliday - kHolFirst < kNumHolidays ? gHoliday - kHolFirst : -1;
     if (gTestYear) { m = gTestMonth; day = gTestDay; y = gTestYear; }
     else { GetDateTime(&secs); SecondsToDate(secs, &d); m = d.month; day = d.day; y = d.year; }
+    if (y < 1984) y += 100;                      /* 2.0.1 (Tim, 9 Dec 2026): a Mac set to "26" sits in 1926 (see FixYear); 2.0 showed it no holidays */
     if (y < 2026) return -1;                     /* a clock that was never set (1904, 1956): no holidays */
     if (m == 12) return hFir;
     if (m == 1 && day == 1) return hPartyHat;

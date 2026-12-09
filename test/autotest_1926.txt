@@ -1,0 +1,9 @@
+wait 25
+open GlobalTalk Scan
+wait 10
+holiday 1
+today 12 9 1926
+zone LisaGaming
+wait 30
+today 6 15 1926
+wait 600
